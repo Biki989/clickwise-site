@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --cw-yellow: #FDF3A2;
+  --cw-blue: #0600FE;
+  --cw-pink: #FC1B91;
+  --cw-black: #080808;
+  --cw-white: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--cw-yellow);
+    color: var(--cw-black);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--cw-yellow);
+    color: var(--cw-black);
+    font-family: var(--font-satoshi), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--cw-blue);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-clash), var(--font-satoshi), system-ui, sans-serif;
+  word-spacing: 0.055em;
+}
+
+.font-sans-cw {
+  font-family: var(--font-satoshi), system-ui, sans-serif;
+}
+
+/* Crisp underline reveal for navigation items */
+.nav-link-cw {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link-cw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background-color: var(--cw-black);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-cw:hover::after,
+.nav-link-cw:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Tilted parallelogram highlight badges matching reference */
+.cw-highlight-pink {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.cw-highlight-pink::before {
+  content: "";
+  position: absolute;
+  inset: -0.06em -0.14em -0.04em -0.12em;
+  background-color: var(--cw-pink);
+  transform: skewX(-10deg) rotate(-1.2deg);
+  z-index: -1;
+}
+
+.cw-highlight-blue {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  color: var(--cw-white);
+}
+
+.cw-highlight-blue::before {
+  content: "";
+  position: absolute;
+  inset: -0.04em -0.16em -0.06em -0.12em;
+  background-color: var(--cw-blue);
+  transform: skewX(-8deg) rotate(-0.8deg);
+  z-index: -1;
+}
+
+/* Mobile hero full-width skewed pink bar behind "less boring." */
+.cw-mobile-pink-bar {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  padding: 0.04em 0.14em 0.08em 0.1em;
+}
+
+.cw-mobile-pink-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0.02em -0.04em 0.02em -0.06em;
+  background-color: var(--cw-pink);
+  transform: skewX(-6deg) rotate(-1.5deg);
+  z-index: -1;
+}
+
+/* Service card parallelogram outer frame with hard offset shadow */
+.cw-service-card-wrap {
+  position: relative;
+}
+
+.cw-service-card-shape {
+  position: absolute;
+  inset: 0;
+  background-color: var(--cw-white);
+  border: 1.75px solid var(--cw-black);
+  box-shadow: 3.5px 3.5px 0 0 var(--cw-black);
+  transform: skew(-8deg, -3deg);
+  transform-origin: center center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cw-service-card-wrap:hover .cw-service-card-shape,
+.cw-service-card-wrap:focus-within .cw-service-card-shape {
+  transform: skew(-3deg, -1deg) translateY(-6px);
+  box-shadow: 6px 10px 0 0 var(--cw-black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-service-card-shape,
+  .nav-link-cw::after {
+    transition: none;
+  }
+}
