@@ -7,7 +7,7 @@ Implemented the Clickwise studio website in `d:\Codeflare\clickwise-site` using 
 - `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx`, `src/app/icon.svg`
 - `src/lib/config.ts` — configurable contact destination (`NEXT_PUBLIC_CONTACT_URL` / `SITE_CONFIG.contactHref`)
 - `src/lib/animations.ts` — centralized GSAP durations, easings, staggers, breakpoints
-- `src/lib/projects.ts` — demonstration project slots for the spiral gallery (`SPIRAL_PROJECTS`)
+- `src/lib/projects.ts` — 5 selected Vercel projects (`Aranya`, `Design Consortium`, `Simplex Architectures`, `Rang-Ghar Arch`, `Terminal 40`) with pre-captured 16:9 WebP hero previews in `public/projects/`
 - `src/components/layout/Navbar.tsx` — responsive desktop/mobile header & accessible drawer
 - `src/components/sections/Hero.tsx` — distinct Desktop & Mobile hero compositions + GSAP timelines
 - `src/components/sections/SpiralGallery.tsx` — mathematical `r = a + b*theta` spiral gallery (desktop ScrollTrigger pin+scrub, mobile touch/button exhibition, reduced-motion stable grid)
@@ -18,7 +18,6 @@ Implemented the Clickwise studio website in `d:\Codeflare\clickwise-site` using 
 
 ## Open Content / Configuration Items
 1. **Contact destination**: Configure `NEXT_PUBLIC_CONTACT_URL` (or `SITE_CONFIG.contactHref` in `src/lib/config.ts`) with the real intake form URL or studio `mailto:` address.
-2. **Spiral Gallery assets**: The prompt attachments did not include a visual screenshot of the spiral gallery or real client project assets; replace the 6 demonstration items in `src/lib/projects.ts` (`isDemonstration: true`, `url: null`) with verified project screenshots and case study URLs when ready.
 
 ## Verification Passed
 - `npx.cmd tsc --noEmit` & `npm.cmd run build` (Next.js 15.5.29, static prerender, `First Load JS: 161 kB`).

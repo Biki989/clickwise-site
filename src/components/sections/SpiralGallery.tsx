@@ -11,19 +11,20 @@ import { BREAKPOINTS, MOTION } from "@/lib/animations";
 gsap.registerPlugin(ScrollTrigger);
 
 const TOTAL = SPIRAL_PROJECTS.length;
-const THETA_STEP = 0.88; // angular spacing between consecutive cards
+const TOTAL_LABEL = String(TOTAL).padStart(2, "0");
+const THETA_STEP = 1.02; // angular spacing between consecutive cards along spiral
 const FOCAL_THETA = 1.65; // top-center/front focal angle in radians
-const SPIRAL_A = 62;
-const SPIRAL_B = 38;
+const SPIRAL_A = 52;
+const SPIRAL_B = 33;
 const CX = 500;
-const CY = 260;
+const CY = 282;
 
 function spiralPoint(theta: number) {
   const clampedTheta = Math.max(0.15, theta);
   const r = SPIRAL_A + SPIRAL_B * clampedTheta;
   return {
     x: CX + r * Math.cos(clampedTheta),
-    y: CY + r * Math.sin(clampedTheta) * 0.78, // slight elliptical squash to fit stage aspect cleanly
+    y: CY + r * Math.sin(clampedTheta) * 0.64, // elliptical fit keeping all cards unclipped inside 520px stage
     r,
   };
 }
@@ -221,8 +222,8 @@ export function SpiralGallery() {
           </div>
 
           <p className="font-sans-cw max-w-[36ch] text-[14px] font-medium leading-[1.4] text-[#080808]">
-            Demonstration exhibition slots. Scroll or select any tile to inspect
-            the spiral trajectory.
+            Selected websites. Scroll or choose any tile to inspect and open
+            the live build.
           </p>
         </div>
 
@@ -327,10 +328,21 @@ export function SpiralGallery() {
         {/* Accessible Controls & Active Exhibition Readout */}
         <div className="mt-5 flex flex-col items-start justify-between gap-4 border-t-[1.25px] border-[#080808] pt-4 sm:flex-row sm:items-center">
           <div className="min-w-0">
-            <p className="font-sans-cw text-[14px] font-bold text-[#080808]">
-              {activeProject.indexLabel} / 0{TOTAL} — {activeProject.title}
-            </p>
-            <p className="font-sans-cw text-[13px] font-medium text-[#080808]/80">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="font-sans-cw text-[14px] font-bold text-[#080808]">
+                {activeProject.indexLabel} / {TOTAL_LABEL} — {activeProject.title}
+              </p>
+              <a
+                href={activeProject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-sans-cw inline-flex items-center gap-1 border border-[#080808] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-bold text-[#080808] transition-colors hover:bg-[#0600FE] hover:text-[#FFFFFF]"
+              >
+                <span>Visit live</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p className="font-sans-cw mt-0.5 text-[13px] font-medium text-[#080808]/80">
               {activeProject.summary}
             </p>
           </div>
