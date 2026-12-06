@@ -8,7 +8,7 @@ import {
   PhoneIcon,
   SparkRays,
 } from "@/components/ui/PixelGraphics";
-import { SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG, buildContactMailtoUrl } from "@/lib/config";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { MOTION } from "@/lib/animations";
 
@@ -95,8 +95,38 @@ export function ContactView() {
       }
     }, section);
 
-    return () => ctx.revert();
+    const attachDualRecipients = (anchor: HTMLAnchorElement) => {
+    anchor.href = buildContactMailtoUrl();
+    window.setTimeout(() => {
+      anchor.href = `mailto:${SITE_CONFIG.contactEmail}`;
+    }, 300);
+  };
+
+  const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    attachDualRecipients(e.currentTarget);
+  };
+
+  const handleEmailPointerDown = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    attachDualRecipients(e.currentTarget);
+  };
+
+  return () => ctx.revert();
   }, [prefersReduced]);
+
+  const attachDualRecipients = (anchor: HTMLAnchorElement) => {
+    anchor.href = buildContactMailtoUrl();
+    window.setTimeout(() => {
+      anchor.href = `mailto:${SITE_CONFIG.contactEmail}`;
+    }, 300);
+  };
+
+  const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    attachDualRecipients(e.currentTarget);
+  };
+
+  const handleEmailPointerDown = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    attachDualRecipients(e.currentTarget);
+  };
 
   return (
     <section
@@ -172,6 +202,8 @@ export function ContactView() {
 
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
+                onPointerDown={handleEmailPointerDown}
+                onClick={handleEmailClick}
                 className="cw-contact-card-wrap cw-contact-card-link group block cursor-pointer focus-visible:outline-none"
               >
                 <div className="cw-contact-card-shape" aria-hidden="true" />
