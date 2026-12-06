@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ArrowUpRightIcon } from "./PixelGraphics";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -41,6 +42,7 @@ export function Button({
   const prefersReduced = useReducedMotion();
 
   const isExternal = href.startsWith("http");
+  const isInternalRoute = href.startsWith("/");
 
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!magnetic || prefersReduced) return;
@@ -113,24 +115,42 @@ export function Button({
     });
   };
 
-  return (
-    <a
-      ref={btnRef}
-      href={href}
-      onClick={onClick}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-      aria-label={ariaLabel}
-      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`font-sans-cw inline-flex items-center justify-center gap-2.5 rounded-none tracking-[-0.01em] transition-colors duration-200 cursor-pointer select-none whitespace-nowrap ${VARIANT_CLASSES[variant]} ${className}`}
-    >
+  const sharedProps = {
+    ref: btnRef,
+    onClick,
+    onMouseMove: handleMouseMove,
+    onMouseEnter: handleMouseEnter,
+    onMouseLeave: handleMouseLeave,
+    onPointerDown: handlePointerDown,
+    onPointerUp: handlePointerUp,
+    "aria-label": ariaLabel,
+    className: `font-sans-cw inline-flex items-center justify-center gap-2.5 rounded-none tracking-[-0.01em] transition-colors duration-200 cursor-pointer select-none whitespace-nowrap ${VARIANT_CLASSES[variant]} ${className}`,
+  };
+
+  const innerContent = (
+    <>
       <span>{children}</span>
       <span ref={arrowRef} className="inline-flex h-3.5 w-3.5 items-center justify-center">
         <ArrowUpRightIcon className="h-3.5 w-3.5" />
       </span>
+    </>
+  );
+
+  if (isInternalRoute) {
+    return (
+      <Link href={href} {...sharedProps}>
+        {innerContent}
+      </Link>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...sharedProps}
+    >
+      {innerContent}
     </a>
   );
 }

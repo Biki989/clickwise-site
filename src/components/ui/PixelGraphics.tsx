@@ -491,3 +491,37 @@ export function ChevronDownIcon({ className = "" }: SvgProps) {
     </svg>
   );
 }
+
+export function EnvelopeIcon({ className = "" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 42 32" fill="none" aria-hidden="true" className={className}>
+      <rect
+        x="2"
+        y="2"
+        width="38"
+        height="28"
+        rx="4"
+        stroke="#080808"
+        strokeWidth="2.8"
+      />
+      <path
+        d="M3.5 5.5 L21 18.5 L38.5 5.5"
+        stroke="#080808"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function PhoneIcon({ className = "" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={className}>
+      <path
+        d="M7.8 3.6 C8.7 2.8 10 2.9 10.7 3.9 L13.4 7.7 C14 8.5 13.9 9.6 13.2 10.3 L11.4 12.1 C12.8 15 15.2 17.4 18.1 18.8 L19.9 17 C20.6 16.3 21.7 16.2 22.5 16.8 L26.3 19.5 C27.3 20.2 27.4 21.5 26.6 22.4 L24.6 24.4 C22.9 26.1 20.3 26.7 18 25.8 C11.9 23.4 6.8 18.3 4.4 12.2 C3.5 9.9 4.1 7.3 5.8 5.6 L7.8 3.6 Z"
+        fill="#080808"
+      />
+    </svg>
+  );
+}
